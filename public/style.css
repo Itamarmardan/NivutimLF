@@ -1,0 +1,58 @@
+:root{--bg:#f6f6f3;--card:#fff;--ink:#1c1c1a;--mute:#6b6b66;--line:#dcdcd6;--accent:#1d5fd1;--ok:#2b8a3e;--bad:#c92a2a;--warn:#e8590c}
+@media (prefers-color-scheme:dark){:root{--bg:#161614;--card:#222220;--ink:#f0f0ea;--mute:#9a9a92;--line:#3a3a36;--accent:#6ea0ff;--ok:#5fcf7a;--bad:#ff7b7b;--warn:#ff9a5c}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--card)}
+h1{font-size:20px;margin:0}
+h2{font-size:18px;margin:0 0 8px}
+h3{font-size:16px;margin:0 0 6px}
+nav{display:flex;gap:6px}
+main{max-width:980px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+label{display:block;font-weight:600;margin:10px 0 4px}
+input,select,button,textarea{font:inherit;color:inherit}
+input[type=text],input[type=number],input:not([type]),select,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+input.ltr{direction:ltr;text-align:left}
+button{min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:8px;background:var(--card);cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+@media (prefers-color-scheme:dark){button.primary{color:#0b0b0a}}
+button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){button.on{color:#0b0b0a}}
+button.danger{color:var(--bad);border-color:var(--bad)}
+button.small{min-height:36px;padding:4px 10px}
+.tab{min-height:40px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:0 0 auto}
+.grow{flex:1 1 140px!important}
+.hint{color:var(--mute);font-size:14px;margin:4px 0}
+.err{color:var(--bad);font-weight:600;margin:8px 0;min-height:1em}
+.okmsg{color:var(--ok);font-weight:600}
+.leg{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:8px;align-items:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:10px 0}
+.stat{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--card)}
+.stat b{display:block;font-size:22px}
+.stat span{color:var(--mute);font-size:13px}
+.stat.ok{border-color:var(--ok)}.stat.ok b{color:var(--ok)}
+.stat.bad{border-color:var(--bad)}.stat.bad b{color:var(--bad)}
+.map{width:100%;height:62vh;min-height:320px;border:1px solid var(--line);border-radius:10px;touch-action:none;display:block;background:#e9e9e9}
+.mapbar{display:flex;gap:6px;margin:6px 0;flex-wrap:wrap}
+.tblwrap{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:var(--mute);font-weight:600}
+tr.click{cursor:pointer}
+tr.click:hover{background:var(--bg)}
+.tag{display:inline-block;padding:1px 8px;border-radius:999px;border:1px solid var(--line);font-size:13px}
+.tag.ok{color:var(--ok);border-color:var(--ok)}
+.tag.bad{color:var(--bad);border-color:var(--bad)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{border:1px solid var(--line);border-radius:999px;padding:2px 10px;display:inline-flex;gap:6px;align-items:center}
+.chip button{min-height:24px;padding:0 6px;border:0;background:none;color:var(--bad)}
+svg.spark{width:90px;height:24px;vertical-align:middle}
+.code{font:700 34px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.18em;direction:ltr;text-align:center;padding:8px 12px;border:2px dashed var(--accent);border-radius:10px;display:inline-block}
+.login{max-width:420px;margin:8vh auto}
+.muted{color:var(--mute)}
+.exrow{display:grid;grid-template-columns:1fr auto;gap:8px 16px;align-items:center}
+@media (max-width:560px){.exrow{grid-template-columns:1fr}}
+.right{margin-inline-start:auto}
