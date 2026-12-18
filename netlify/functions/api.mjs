@@ -93,9 +93,12 @@ function csrfCheck(req, url) {
 let pool, schemaReady;
 function db() {
   if (!pool) {
-    const url = process.env.NETLIFY_DATABASE_URL || process.env.DATABASE_URL;
-    if (!url) throw new HttpError(500, "חסר חיבור למסד נתונים (NETLIFY_DATABASE_URL או DATABASE_URL)");
-    pool = new pg.Pool({ connectionString: url, max: 1, idleTimeoutMillis: 10000 });
+    const names = ["NETLIFY_DATABASE_URL", "DATABASE_URL", "NETLIFY_DB_URL", "POSTGRES_URL", "NEON_DATABASE_URL", "NETLIFY_DATABASE_URL_UNPOOLED"];
+    const url = names.map((n) => process.env[n]).find(Boolean);
+    if (!url) throw new HttpError(500, "חסר חיבור למסד נתונים: הגדירו DATABASE_URL");
+    const local = /@(localhost|127\.0\.0\.1)[:/]/.test(url);
+    const ssl = local || /sslmode=/.test(url) ? undefined : { rejectUnauthorized: false };
+    pool = new pg.Pool({ connectionString: url, ssl, max: 1, idleTimeoutMillis: 10000 });
   }
   return pool;
 }
@@ -230,6 +233,13 @@ route("POST", "/api/join", async (req, ctx) => {
   const ex = r.rows[0];
   const token = sign({ role: "trainee", ex: ex.id, name, team }, 12 * 3600);
   return json(200, { exercise: { id: ex.id, title: ex.title }, name, team }, { "set-cookie": setCookie(TRAINEE_COOKIE, token, 12 * 3600) });
+});
+
+route("GET", "/api/health", async () => {
+  const names = ["NETLIFY_DATABASE_URL", "DATABASE_URL", "NETLIFY_DB_URL", "POSTGRES_URL", "NEON_DATABASE_URL", "NETLIFY_DATABASE_URL_UNPOOLED"];
+  const out = { dbVarFound: names.filter((n) => process.env[n]), adminPassword: (process.env.ADMIN_PASSWORD || "").length >= 8, sessionSecret: (process.env.SESSION_SECRET || "").length >= 32 };
+  try { await q("select 1"); out.db = "ok"; } catch (e) { out.db = "error: " + String(e.message || e).slice(0, 120).replace(/postgres(ql)?:\/\/\S+/g, "***"); }
+  return json(200, out);
 });
 
 route("GET", "/api/me", async (req) => {

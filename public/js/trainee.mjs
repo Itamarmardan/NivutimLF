@@ -27,7 +27,8 @@ function viewJoin(msg) {
   };
   app.append(el("div", { class: "card login" }, el("h2", { text: "כניסה לתרגיל" }),
     el("label", { text: "קוד התרגיל" }), code, el("label", { text: "שם" }), name, el("label", { text: "צוות (לא חובה)" }), team, err,
-    el("button", { class: "primary", type: "button", text: "כניסה", onclick: go })));
+    el("button", { class: "primary", type: "button", text: "כניסה", onclick: go }),
+    el("p", { class: "muted" }, el("a", { href: "/admin", text: "כניסת מדריך" }))));
   for (const i of [code, name, team]) i.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); });
 }
 
