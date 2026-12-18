@@ -1,6 +1,7 @@
 // Dakira API: one Netlify Function (v2) that serves everything under /api/*.
 // Scoring runs here, so a trainee never receives the map points before submitting a route.
 import pg from "pg";
+import { getConnectionString } from "@netlify/database";
 import crypto from "node:crypto";
 import { computeRun, summarize, validateRoute, runsToCsv, csvToRuns } from "../../public/js/core.mjs";
 
@@ -93,8 +94,9 @@ function csrfCheck(req, url) {
 let pool, schemaReady;
 function db() {
   if (!pool) {
-    const names = ["NETLIFY_DATABASE_URL", "DATABASE_URL", "NETLIFY_DB_URL", "POSTGRES_URL", "NEON_DATABASE_URL", "NETLIFY_DATABASE_URL_UNPOOLED"];
-    const url = names.map((n) => process.env[n]).find(Boolean);
+    const names = ["NETLIFY_DB_URL", "DATABASE_URL", "NETLIFY_DATABASE_URL", "POSTGRES_URL", "NEON_DATABASE_URL", "NETLIFY_DATABASE_URL_UNPOOLED"];
+    let url = names.map((n) => process.env[n]).find(Boolean);
+    if (!url) { try { url = getConnectionString(); } catch {} }
     if (!url) throw new HttpError(500, "חסר חיבור למסד נתונים: הגדירו DATABASE_URL");
     const local = /@(localhost|127\.0\.0\.1)[:/]/.test(url);
     const ssl = local || /sslmode=/.test(url) ? undefined : { rejectUnauthorized: false };
@@ -236,7 +238,7 @@ route("POST", "/api/join", async (req, ctx) => {
 });
 
 route("GET", "/api/health", async () => {
-  const names = ["NETLIFY_DATABASE_URL", "DATABASE_URL", "NETLIFY_DB_URL", "POSTGRES_URL", "NEON_DATABASE_URL", "NETLIFY_DATABASE_URL_UNPOOLED"];
+  const names = ["NETLIFY_DB_URL", "DATABASE_URL", "NETLIFY_DATABASE_URL", "POSTGRES_URL", "NEON_DATABASE_URL", "NETLIFY_DATABASE_URL_UNPOOLED"];
   const out = { dbVarFound: names.filter((n) => process.env[n]), adminPassword: (process.env.ADMIN_PASSWORD || "").length >= 8, sessionSecret: (process.env.SESSION_SECRET || "").length >= 32 };
   try { await q("select 1"); out.db = "ok"; } catch (e) { out.db = "error: " + String(e.message || e).slice(0, 120).replace(/postgres(ql)?:\/\/\S+/g, "***"); }
   return json(200, out);
